@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "calibdisplay"
+version = "0.1.0"
+description = "CalibDisplay - 专业显示器校准工具，支持 ICC 配置文件生成、测试图案显示和多显示器色彩校正"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "CalibDisplay Team"},
+]
+keywords = ["display", "calibration", "icc", "color", "monitor", "profile"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "Topic :: Multimedia :: Graphics",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+]
+
+dependencies = [
+    "numpy>=1.21.0",
+    "PyQt6>=6.4.0",
+]
+
+[project.optional-dependencies]
+pattern = [
+    "Pillow>=9.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-qt>=4.2.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+calibdisplay = "calibdisplay.app:main"
+
+[project.urls]
+Homepage = "https://github.com/calibdisplay/calibdisplay"
+Repository = "https://github.com/calibdisplay/calibdisplay"
+Issues = "https://github.com/calibdisplay/calibdisplay/issues"
+
+[tool.setuptools.packages.find]
+include = ["calibdisplay*"]
+
+[tool.setuptools.package-data]
+calibdisplay = ["**/*.icc", "**/*.icm"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyqt6"

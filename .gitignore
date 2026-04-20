@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+eggs/
+*.whl
+
+# 虚拟环境
+venv/
+.venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 测试
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# CalibDisplay 特定
+.calibdisplay/
+*.log
+
+# 生成的 ICC 文件（保留预设文件）
+calibdisplay/profiles/generated/*.icc
+calibdisplay/profiles/generated/*.icm
+
+# 用户数据
+user_data/
+screenshots/
